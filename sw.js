@@ -1,4 +1,4 @@
-const CACHE = "betterdays-school-v1";
+const CACHE = "little-norway-school-v1";
 const ASSETS = [
   "./",
   "./index.html",

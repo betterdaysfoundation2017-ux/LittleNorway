@@ -12,16 +12,16 @@ const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
 })[char]);
 const seed = {
   students: [
-    { id: "stu-demo-1", firstName: "Miatta", lastName: "Johnson", admissionNo: "BDF-26001", dob: "2015-04-12", gender: "Female", grade: "Grade 5", fees: 75000, enrollmentDate: "2026-08-20", guardian: "Esther Johnson", relationship: "Parent", phone: "+231 77 012 3401", guardianEmail: "", address: "Brewerville, Montserrado", status: "Active" },
-    { id: "stu-demo-2", firstName: "Samuel", lastName: "Kollie", admissionNo: "BDF-26002", dob: "2016-08-23", gender: "Male", grade: "Grade 4", fees: 65000, enrollmentDate: "2026-08-20", guardian: "Morris Kollie", relationship: "Parent", phone: "+231 88 012 3402", guardianEmail: "", address: "Brewerville, Montserrado", status: "Active" },
-    { id: "stu-demo-3", firstName: "Grace", lastName: "Kamara", admissionNo: "BDF-26003", dob: "2017-01-09", gender: "Female", grade: "Grade 3", fees: 55000, enrollmentDate: "2026-08-22", guardian: "Sarah Kamara", relationship: "Guardian", phone: "+231 77 012 3403", guardianEmail: "", address: "Brewerville, Montserrado", status: "Active" },
-    { id: "stu-demo-4", firstName: "Peter", lastName: "Morris", admissionNo: "BDF-26004", dob: "2014-11-17", gender: "Male", grade: "Grade 6", fees: 80000, enrollmentDate: "2026-08-22", guardian: "James Morris", relationship: "Parent", phone: "+231 88 012 3404", guardianEmail: "", address: "Brewerville, Montserrado", status: "Active" }
+    { id: "stu-demo-1", firstName: "Miatta", lastName: "Johnson", admissionNo: "LN-26001", dob: "2015-04-12", gender: "Female", grade: "Grade 5", fees: 75000, enrollmentDate: "2026-08-20", guardian: "Esther Johnson", relationship: "Parent", phone: "+231 77 012 3401", guardianEmail: "", address: "Brewerville, Montserrado", status: "Active" },
+    { id: "stu-demo-2", firstName: "Samuel", lastName: "Kollie", admissionNo: "LN-26002", dob: "2016-08-23", gender: "Male", grade: "Grade 4", fees: 65000, enrollmentDate: "2026-08-20", guardian: "Morris Kollie", relationship: "Parent", phone: "+231 88 012 3402", guardianEmail: "", address: "Brewerville, Montserrado", status: "Active" },
+    { id: "stu-demo-3", firstName: "Grace", lastName: "Kamara", admissionNo: "LN-26003", dob: "2017-01-09", gender: "Female", grade: "Grade 3", fees: 55000, enrollmentDate: "2026-08-22", guardian: "Sarah Kamara", relationship: "Guardian", phone: "+231 77 012 3403", guardianEmail: "", address: "Brewerville, Montserrado", status: "Active" },
+    { id: "stu-demo-4", firstName: "Peter", lastName: "Morris", admissionNo: "LN-26004", dob: "2014-11-17", gender: "Male", grade: "Grade 6", fees: 80000, enrollmentDate: "2026-08-22", guardian: "James Morris", relationship: "Parent", phone: "+231 88 012 3404", guardianEmail: "", address: "Brewerville, Montserrado", status: "Active" }
   ],
   payments: [
-    { id: "BD-R-26001", studentId: "stu-demo-1", amount: 35000, date: "2026-12-12", method: "Mobile money", note: "Term 1 tuition" },
-    { id: "BD-R-26002", studentId: "stu-demo-2", amount: 65000, date: "2026-12-10", method: "Cash", note: "Full tuition" },
-    { id: "BD-R-26003", studentId: "stu-demo-3", amount: 25000, date: "2026-12-08", method: "Bank transfer", note: "First installment" },
-    { id: "BD-R-26004", studentId: "stu-demo-4", amount: 50000, date: "2026-12-06", method: "Mobile money", note: "Term 1 tuition" }
+    { id: "LN-R-26001", studentId: "stu-demo-1", amount: 35000, date: "2026-12-12", method: "Mobile money", note: "Term 1 tuition" },
+    { id: "LN-R-26002", studentId: "stu-demo-2", amount: 65000, date: "2026-12-10", method: "Cash", note: "Full tuition" },
+    { id: "LN-R-26003", studentId: "stu-demo-3", amount: 25000, date: "2026-12-08", method: "Bank transfer", note: "First installment" },
+    { id: "LN-R-26004", studentId: "stu-demo-4", amount: 50000, date: "2026-12-06", method: "Mobile money", note: "Term 1 tuition" }
   ],
   reports: [
     { id: "report-demo-1", studentId: "stu-demo-1", term: "Term 1", scores: { math: 84, language: 88, science: 79, social: 91 }, average: 85.5, position: 3, conduct: "Excellent", attendance: 96, remarks: "A thoughtful and diligent learner who contributes positively in class." },
@@ -29,9 +29,9 @@ const seed = {
     { id: "report-demo-3", studentId: "stu-demo-4", term: "Term 1", scores: { math: 92, language: 86, science: 94, social: 89 }, average: 90.3, position: 1, conduct: "Excellent", attendance: 98, remarks: "Outstanding progress and a positive example to classmates." }
   ],
   expenses: [
-    { id: "BD-EXP-26001", description: "Classroom learning materials", category: "Learning supplies", amount: 18500, date: "2026-12-11", note: "" },
-    { id: "BD-EXP-26002", description: "Electricity and water", category: "Utilities", amount: 12200, date: "2026-12-05", note: "" },
-    { id: "BD-EXP-26003", description: "Classroom roof repair", category: "Maintenance", amount: 9000, date: "2026-12-02", note: "" }
+    { id: "LN-EXP-26001", description: "Classroom learning materials", category: "Learning supplies", amount: 18500, date: "2026-12-11", note: "" },
+    { id: "LN-EXP-26002", description: "Electricity and water", category: "Utilities", amount: 12200, date: "2026-12-05", note: "" },
+    { id: "LN-EXP-26003", description: "Classroom roof repair", category: "Maintenance", amount: 9000, date: "2026-12-02", note: "" }
   ]
 };
 
@@ -68,6 +68,15 @@ function loadDatabase() {
     if (!parsed || !["students", "payments", "reports", "expenses"].every(key => Array.isArray(parsed[key]))) {
       throw new Error("Stored school data is incomplete.");
     }
+    parsed.students.forEach(student => {
+      if (typeof student.admissionNo === "string") student.admissionNo = student.admissionNo.replace(/^BDF-/, "LN-");
+    });
+    parsed.payments.forEach(payment => {
+      if (typeof payment.id === "string") payment.id = payment.id.replace(/^BD-R-/, "LN-R-");
+    });
+    parsed.expenses.forEach(expense => {
+      if (typeof expense.id === "string") expense.id = expense.id.replace(/^BD-EXP-/, "LN-EXP-");
+    });
     return parsed;
   } catch (error) {
     console.error("Could not load the saved school records.", error);
@@ -77,10 +86,12 @@ function loadDatabase() {
 }
 
 let db = loadDatabase();
-const defaultAccount = { name: "Administrator", email: "office@betterdays.edu.lr", password: "", theme: "sky" };
+const defaultAccount = { name: "Administrator", email: "office@littlenorway.edu.lr", password: "", theme: "sky" };
 function loadAccount() {
   try {
-    return { ...defaultAccount, ...(JSON.parse(localStorage.getItem(ACCOUNT_KEY) || "{}") || {}) };
+    const saved = { ...defaultAccount, ...(JSON.parse(localStorage.getItem(ACCOUNT_KEY) || "{}") || {}) };
+    if (saved.email === "office@betterdays.edu.lr") saved.email = "office@littlenorway.edu.lr";
+    return saved;
   } catch {
     return { ...defaultAccount };
   }
@@ -340,7 +351,7 @@ function editStudent(id) {
 
 function receiptMarkup(payment) {
   const student = studentById(payment.studentId);
-  return `<div class="receipt-school"><h3>BetterDays Foundation School</h3><p>Brewerville City, Montserrado County, Liberia</p><p>Official fee payment receipt</p></div><div class="receipt-head"><div><p>Receipt number</p><p><strong>${escapeHtml(payment.id)}</strong></p></div><div><p>Date received</p><p><strong>${dateLabel(payment.date)}</strong></p></div></div><div class="receipt-lines"><div><span>Student name</span><strong>${escapeHtml(student ? `${student.firstName} ${student.lastName}` : "Unknown student")}</strong></div><div><span>Admission number</span><strong>${escapeHtml(student?.admissionNo || "—")}</strong></div><div><span>Class</span><strong>${escapeHtml(student?.grade || "—")}</strong></div><div><span>Payment method</span><strong>${escapeHtml(payment.method)}</strong></div><div><span>Payment note</span><strong>${escapeHtml(payment.note || "School fees")}</strong></div></div><div class="receipt-total">${money(payment.amount)}</div>`;
+  return `<div class="receipt-school"><h3>Little Norway Foundation School</h3><p>Brewerville City, Montserrado County, Liberia</p><p>Official fee payment receipt</p></div><div class="receipt-head"><div><p>Receipt number</p><p><strong>${escapeHtml(payment.id)}</strong></p></div><div><p>Date received</p><p><strong>${dateLabel(payment.date)}</strong></p></div></div><div class="receipt-lines"><div><span>Student name</span><strong>${escapeHtml(student ? `${student.firstName} ${student.lastName}` : "Unknown student")}</strong></div><div><span>Admission number</span><strong>${escapeHtml(student?.admissionNo || "—")}</strong></div><div><span>Class</span><strong>${escapeHtml(student?.grade || "—")}</strong></div><div><span>Payment method</span><strong>${escapeHtml(payment.method)}</strong></div><div><span>Payment note</span><strong>${escapeHtml(payment.note || "School fees")}</strong></div></div><div class="receipt-total">${money(payment.amount)}</div>`;
 }
 
 function showReceipt(id) {
@@ -357,7 +368,7 @@ function printReport(id) {
   const scores = report.scores || {};
   const subjects = [["Mathematics", scores.math], ["Language arts", scores.language], ["Science", scores.science], ["Social studies", scores.social]];
   const rows = subjects.map(([subject, score]) => `<tr><td>${subject}</td><td>${Number(score || 0).toFixed(1)}%</td></tr>`).join("");
-  const content = `<!doctype html><html><head><meta charset="utf-8"><title>Student report card</title><style>body{margin:0;padding:40px;color:#18354c;font:14px Arial,sans-serif}.sheet{max-width:760px;margin:0 auto;border:1px solid #dce8ef;padding:38px}header{text-align:center;border-bottom:2px solid #3192d5;padding-bottom:18px}h1{margin:0;font-size:23px}header p{margin:7px 0;color:#6b8293;font-size:12px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}.meta p{margin:4px 0}table{width:100%;border-collapse:collapse;margin:15px 0}th,td{padding:10px;border-bottom:1px solid #e4edf3;text-align:left}th{background:#edf7ff;color:#50718a;font-size:11px;text-transform:uppercase}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.summary div{border-radius:8px;background:#eff8ff;padding:13px}.summary small,.summary strong{display:block}.summary small{color:#71889a;font-size:10px}.summary strong{margin-top:5px;font-size:18px}.remarks{margin-top:25px;padding-top:14px;border-top:1px solid #dce8ef}.signatures{display:flex;justify-content:space-between;margin-top:55px}.signatures span{width:42%;padding-top:8px;border-top:1px solid #889eae;font-size:11px}@media print{body{padding:0}.sheet{border:0}}</style></head><body><main class="sheet"><header><h1>BetterDays Foundation School</h1><p>Brewerville City, Montserrado County, Liberia</p><h2>Student Progress Report Card</h2></header><div class="meta"><div><p><strong>Student:</strong> ${escapeHtml(student ? `${student.firstName} ${student.lastName}` : "Unknown student")}</p><p><strong>Admission number:</strong> ${escapeHtml(student?.admissionNo || "—")}</p></div><div><p><strong>Class:</strong> ${escapeHtml(student?.grade || "—")}</p><p><strong>Academic year:</strong> 2026–2027 · <strong>Term:</strong> ${escapeHtml(report.term)}</p></div></div><table><thead><tr><th>Subject</th><th>Score</th></tr></thead><tbody>${rows}</tbody></table><div class="summary"><div><small>Overall average</small><strong>${Number(report.average).toFixed(1)}%</strong></div><div><small>Class position</small><strong>${Number(report.position)}</strong></div><div><small>Attendance</small><strong>${Number(report.attendance ?? 100)}%</strong></div></div><p><strong>Conduct:</strong> ${escapeHtml(report.conduct)}</p><div class="remarks"><strong>Teacher remarks</strong><p>${escapeHtml(report.remarks)}</p></div><div class="signatures"><span>Class teacher</span><span>Parent / guardian</span></div></main><script>window.onload=()=>window.print();</script></body></html>`;
+  const content = `<!doctype html><html><head><meta charset="utf-8"><title>Student report card</title><style>body{margin:0;padding:40px;color:#18354c;font:14px Arial,sans-serif}.sheet{max-width:760px;margin:0 auto;border:1px solid #dce8ef;padding:38px}header{text-align:center;border-bottom:2px solid #3192d5;padding-bottom:18px}h1{margin:0;font-size:23px}header p{margin:7px 0;color:#6b8293;font-size:12px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}.meta p{margin:4px 0}table{width:100%;border-collapse:collapse;margin:15px 0}th,td{padding:10px;border-bottom:1px solid #e4edf3;text-align:left}th{background:#edf7ff;color:#50718a;font-size:11px;text-transform:uppercase}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.summary div{border-radius:8px;background:#eff8ff;padding:13px}.summary small,.summary strong{display:block}.summary small{color:#71889a;font-size:10px}.summary strong{margin-top:5px;font-size:18px}.remarks{margin-top:25px;padding-top:14px;border-top:1px solid #dce8ef}.signatures{display:flex;justify-content:space-between;margin-top:55px}.signatures span{width:42%;padding-top:8px;border-top:1px solid #889eae;font-size:11px}@media print{body{padding:0}.sheet{border:0}}</style></head><body><main class="sheet"><header><h1>Little Norway Foundation School</h1><p>Brewerville City, Montserrado County, Liberia</p><h2>Student Progress Report Card</h2></header><div class="meta"><div><p><strong>Student:</strong> ${escapeHtml(student ? `${student.firstName} ${student.lastName}` : "Unknown student")}</p><p><strong>Admission number:</strong> ${escapeHtml(student?.admissionNo || "—")}</p></div><div><p><strong>Class:</strong> ${escapeHtml(student?.grade || "—")}</p><p><strong>Academic year:</strong> 2026–2027 · <strong>Term:</strong> ${escapeHtml(report.term)}</p></div></div><table><thead><tr><th>Subject</th><th>Score</th></tr></thead><tbody>${rows}</tbody></table><div class="summary"><div><small>Overall average</small><strong>${Number(report.average).toFixed(1)}%</strong></div><div><small>Class position</small><strong>${Number(report.position)}</strong></div><div><small>Attendance</small><strong>${Number(report.attendance ?? 100)}%</strong></div></div><p><strong>Conduct:</strong> ${escapeHtml(report.conduct)}</p><div class="remarks"><strong>Teacher remarks</strong><p>${escapeHtml(report.remarks)}</p></div><div class="signatures"><span>Class teacher</span><span>Parent / guardian</span></div></main><script>window.onload=()=>window.print();</script></body></html>`;
   const printWindow = window.open("", "_blank");
   if (!printWindow) return notify("Allow pop-ups to print this report card.", "error");
   printWindow.document.write(content);
@@ -365,8 +376,8 @@ function printReport(id) {
 }
 
 function exportJson() {
-  downloadFile(`betterdays-school-data-${today}.json`, JSON.stringify({
-    school: "BetterDays Foundation School",
+  downloadFile(`little-norway-school-data-${today}.json`, JSON.stringify({
+    school: "Little Norway Foundation School",
     location: "Brewerville City, Montserrado County, Liberia",
     currency: "LRD",
     academicYear: "2026-2027",
@@ -390,7 +401,7 @@ function exportFinancialCsv() {
   const transactions = selectedFinancialTransactions();
   const rows = [["Date", "Reference", "Description", "Type", "Amount (LRD)"], ...transactions.map(transaction => [transaction.date, transaction.ref, transaction.description, transaction.type, transaction.amount])];
   const csv = rows.map(row => row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(",")).join("\r\n");
-  downloadFile(`betterdays-financial-report-${today}.csv`, `\uFEFF${csv}`, "text/csv;charset=utf-8");
+  downloadFile(`little-norway-financial-report-${today}.csv`, `\uFEFF${csv}`, "text/csv;charset=utf-8");
 }
 
 document.querySelectorAll(".class-options").forEach(select => {
@@ -493,7 +504,7 @@ document.getElementById("paymentForm").addEventListener("submit", event => {
   const balance = balanceFor(student);
   if (amount <= 0 || !Number.isFinite(amount)) return notify("Enter a valid payment amount.", "error");
   if (amount > balance) return notify(`Payment exceeds the outstanding balance of ${money(balance)}.`, "error");
-  const payment = { id: newId("BD-R"), studentId: student.id, amount, date: data.date, method: data.method, note: data.note.trim() };
+  const payment = { id: newId("LN-R"), studentId: student.id, amount, date: data.date, method: data.method, note: data.note.trim() };
   db.payments.push(payment);
   save();
   event.currentTarget.reset();
@@ -505,7 +516,7 @@ document.getElementById("paymentForm").addEventListener("submit", event => {
 document.getElementById("expenseForm").addEventListener("submit", event => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(event.currentTarget));
-  db.expenses.push({ id: newId("BD-EXP"), description: data.description.trim(), category: data.category, amount: Number(data.amount), date: data.date, note: data.note.trim() });
+  db.expenses.push({ id: newId("LN-EXP"), description: data.description.trim(), category: data.category, amount: Number(data.amount), date: data.date, note: data.note.trim() });
   save();
   event.currentTarget.reset();
   document.getElementById("expenseDialog").close();

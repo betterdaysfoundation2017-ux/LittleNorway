@@ -6,25 +6,25 @@
   <meta name="theme-color" content="#dff2ff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="BetterDays School">
+  <meta name="apple-mobile-web-app-title" content="Little Norway">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
-  <title>BetterDays Foundation School | School Office</title>
+  <title>Little Norway Foundation School | School Office</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <section id="loginScreen" class="login-screen">
     <div class="login-card">
-      <a class="brand login-brand" href="#" aria-label="BetterDays Foundation School">
-        <span class="brand-mark">BD</span>
-        <span><strong>BetterDays</strong><small>Foundation School</small></span>
+      <a class="brand login-brand" href="#" aria-label="Little Norway Foundation School">
+        <span class="brand-mark">LN</span>
+        <span><strong>Little Norway</strong><small>Foundation School</small></span>
       </a>
       <p class="eyebrow">VOA ROAD, BREWERVILLE CITY · LIBERIA</p>
       <h1>Welcome back</h1>
       <p class="login-copy">Sign in to manage your school office.</p>
       <form id="loginForm">
-        <label>Email address<input name="email" type="email" autocomplete="username" placeholder="office@betterdays.edu.lr" required></label>
+        <label>Email address<input name="email" type="email" autocomplete="username" placeholder="office@littlenorway.edu.lr" required></label>
         <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
         <button class="primary-button login-submit" type="submit">Sign in to dashboard <span aria-hidden="true">→</span></button>
       </form>
@@ -35,7 +35,7 @@
 
   <div id="appShell" class="app-shell" hidden>
     <aside class="sidebar">
-      <a class="brand" href="#" aria-label="BetterDays Foundation School dashboard"><span class="brand-mark">BD</span><span><strong>BetterDays</strong><small>Foundation School</small></span></a>
+      <a class="brand" href="#" aria-label="Little Norway Foundation School dashboard"><span class="brand-mark">LN</span><span><strong>Little Norway</strong><small>Foundation School</small></span></a>
       <p class="nav-caption">SCHOOL OFFICE</p>
       <nav class="nav" aria-label="Main navigation">
         <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span>Overview</button>
@@ -56,7 +56,7 @@
 
     <main class="main">
       <header class="topbar">
-        <div><p class="eyebrow" id="pageEyebrow">BETTERDAYS FOUNDATION SCHOOL</p><h1 id="viewTitle">Overview</h1></div>
+        <div><p class="eyebrow" id="pageEyebrow">LITTLE NORWAY FOUNDATION SCHOOL</p><h1 id="viewTitle">Overview</h1></div>
         <div class="top-actions">
           <span class="demo-badge"><span></span> DEMO DATA</span>
           <button class="secondary-button" id="exportData" type="button">↓ <span>Export data</span></button>
@@ -121,7 +121,7 @@
     <div class="dialog-header"><div><p class="eyebrow">ENROLLMENT</p><h2 id="studentDialogTitle">Register a student</h2><p class="dialog-subtitle" id="studentDialogSubtitle">Add student and guardian information to the school register.</p></div><button class="close-button" type="button" data-close="studentDialog" aria-label="Close">×</button></div>
     <div class="form-section-title">STUDENT DETAILS</div><div class="form-grid">
       <label>First name<input name="firstName" autocomplete="given-name" required></label><label>Last name<input name="lastName" autocomplete="family-name" required></label>
-      <label class="full-field">Admission number<input name="admissionNo" required placeholder="e.g. BDF-26005"></label>
+      <label class="full-field">Admission number<input name="admissionNo" required placeholder="e.g. LN-26005"></label>
       <label>Date of birth<input name="dob" type="date" required></label><label>Gender<select name="gender" required><option value="">Select gender</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></label>
       <label>Class<select name="grade" class="class-options" required></select></label><label>Academic year<input value="2026 – 2027" readonly></label>
       <label>Annual tuition (LRD)<input name="fees" type="number" min="0" step="1" value="50000" required></label><label>Enrollment date<input name="enrollmentDate" type="date" required></label>
@@ -158,7 +158,7 @@
   <dialog id="settingsDialog">
     <form id="settingsForm">
       <div class="dialog-header"><div><p class="eyebrow">USER CONTROL</p><h2>Account settings</h2><p class="dialog-subtitle">Manage your local demo profile and appearance.</p></div><button class="close-button" type="button" data-close="settingsDialog" aria-label="Close">×</button></div>
-      <div class="settings-profile"><span class="settings-avatar avatar">A</span><div><strong id="settingsProfileName">Administrator</strong><small id="settingsProfileEmail">office@betterdays.edu.lr</small></div></div>
+      <div class="settings-profile"><span class="settings-avatar avatar">A</span><div><strong id="settingsProfileName">Administrator</strong><small id="settingsProfileEmail">office@littlenorway.edu.lr</small></div></div>
       <div class="form-section-title">PROFILE</div>
       <div class="form-grid">
         <label>Name<input id="settingsName" name="name" autocomplete="name" required></label>

@@ -1,4 +1,4 @@
-# Share BetterDays Foundation School demo
+# Share Little Norway Foundation School demo
 
 ## Recommended: publish a link
 
