@@ -1,0 +1,19 @@
+{
+  "name": "BetterDays Foundation School Office",
+  "short_name": "BetterDays",
+  "description": "School registration, report cards, receipts, expenses, and financial reporting demo.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dff2ff",
+  "theme_color": "#2787dc",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

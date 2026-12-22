@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dff2ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BetterDays School">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>BetterDays Foundation School | School Office</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <a class="brand login-brand" href="#" aria-label="BetterDays Foundation School">
+        <span class="brand-mark">BD</span>
+        <span><strong>BetterDays</strong><small>Foundation School</small></span>
+      </a>
+      <p class="eyebrow">VOA ROAD, BREWERVILLE CITY · LIBERIA</p>
+      <h1>Welcome back</h1>
+      <p class="login-copy">Sign in to manage your school office.</p>
+      <form id="loginForm">
+        <label>Email address<input name="email" type="email" autocomplete="username" placeholder="office@betterdays.edu.lr" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
+        <button class="primary-button login-submit" type="submit">Sign in to dashboard <span aria-hidden="true">→</span></button>
+      </form>
+      <button id="demoLogin" class="demo-link" type="button">Explore with demo access</button>
+      <p class="security-note">Demo access is for preview only. A secure server-backed login is required before using real student or payment data.</p>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="BetterDays Foundation School dashboard"><span class="brand-mark">BD</span><span><strong>BetterDays</strong><small>Foundation School</small></span></a>
+      <p class="nav-caption">SCHOOL OFFICE</p>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-item" data-view="students"><span class="nav-icon">♙</span>Students</button>
+        <button class="nav-item" data-view="fees"><span class="nav-icon">＄</span>Fees &amp; receipts</button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon">▤</span>Report cards</button>
+        <button class="nav-item" data-view="expenses"><span class="nav-icon">↗</span>Expenses</button>
+        <button class="nav-item" data-view="financial"><span class="nav-icon">▥</span>Financial report</button>
+      </nav>
+      <button class="sidebar-profile" id="profileButton" type="button" aria-label="Open user settings">
+        <span class="avatar">A</span>
+        <span class="sidebar-profile-name">Administrator<small>School office</small></span>
+        <span class="sidebar-profile-menu">⌄</span>
+      </button>
+      <div class="school-address"><span class="address-pin">●</span><div><strong>Brewerville City</strong><small>Montserrado County, Liberia</small></div></div>
+      <div class="sidebar-year"><span>ACADEMIC YEAR</span><strong>2026 – 2027</strong></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow" id="pageEyebrow">BETTERDAYS FOUNDATION SCHOOL</p><h1 id="viewTitle">Overview</h1></div>
+        <div class="top-actions">
+          <span class="demo-badge"><span></span> DEMO DATA</span>
+          <button class="secondary-button" id="exportData" type="button">↓ <span>Export data</span></button>
+          <button class="primary-button" id="newRecord" type="button">＋ Register student</button>
+          <button class="logout-button" id="logoutButton" type="button">↪ Log out</button>
+        </div>
+      </header>
+
+      <section id="dashboardView" class="view active">
+        <div class="welcome-row"><div><h2>School at a glance <span class="wave">✦</span></h2><p>A clear view of enrollment and finances for this academic year.</p></div><span class="date-chip" id="todayLabel"></span></div>
+        <div class="metric-grid">
+          <article class="metric"><div class="metric-top"><span>Enrolled students</span><span class="metric-icon blue">♙</span></div><strong id="studentCount">0</strong><small>Current registrations</small></article>
+          <article class="metric"><div class="metric-top"><span>Fees collected</span><span class="metric-icon green">↙</span></div><strong id="feesCollected">LRD 0</strong><small>Recorded payments</small></article>
+          <article class="metric"><div class="metric-top"><span>Fees outstanding</span><span class="metric-icon orange">◷</span></div><strong id="outstandingBalance">LRD 0</strong><small>Remaining student balances</small></article>
+          <article class="metric"><div class="metric-top"><span>Net position</span><span class="metric-icon purple">↗</span></div><strong id="netPosition">LRD 0</strong><small>Collected fees less expenses</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel"><div class="panel-header"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent payments</h2></div><button class="text-button" data-go="fees" type="button">All receipts →</button></div><div id="recentReceipts" class="table-list"></div></section>
+          <section class="panel"><div class="panel-header"><div><p class="eyebrow">ENROLLMENT</p><h2>Students by class</h2></div></div><div id="gradeBreakdown" class="grade-breakdown"></div></section>
+        </div>
+        <div class="note-banner"><span>ⓘ</span><p><strong>Local demo:</strong> Records are saved in this browser only. Use demo data to explore; connect a secure server before handling real school records.</p></div>
+      </section>
+
+      <section id="studentsView" class="view">
+        <div class="section-intro"><div><h2>Student register</h2><p>Manage student enrollment and guardian details.</p></div><button class="primary-button" data-open="studentDialog" type="button">＋ Register student</button></div>
+        <div class="toolbar"><label class="search"><span>⌕</span><input id="studentSearch" type="search" placeholder="Search name or admission number" aria-label="Search students"></label><select id="gradeFilter" aria-label="Filter by class"><option value="">All classes</option></select></div>
+        <div class="panel table-panel"><table><thead><tr><th>Student</th><th>Admission no.</th><th>Class</th><th>Guardian</th><th>Balance</th><th>Fee status</th><th></th></tr></thead><tbody id="studentsTable"></tbody></table></div>
+      </section>
+
+      <section id="feesView" class="view">
+        <div class="section-intro"><div><h2>Fees &amp; receipts</h2><p>Record fee payments and keep a printable receipt trail.</p></div><button class="primary-button" id="recordPayment" type="button">＋ Record payment</button></div>
+        <div class="metric-grid compact"><article class="metric"><div class="metric-top"><span>Total collected</span><span class="metric-icon green">↙</span></div><strong id="feesCollectedSmall">LRD 0</strong></article><article class="metric"><div class="metric-top"><span>Outstanding balance</span><span class="metric-icon orange">◷</span></div><strong id="outstandingSmall">LRD 0</strong></article><article class="metric"><div class="metric-top"><span>Receipts issued</span><span class="metric-icon blue">▤</span></div><strong id="receiptCount">0</strong></article></div>
+        <div class="panel table-panel"><table><thead><tr><th>Receipt</th><th>Student</th><th>Date</th><th>Payment method</th><th>Amount</th><th></th></tr></thead><tbody id="feesTable"></tbody></table></div>
+      </section>
+
+      <section id="reportsView" class="view">
+        <div class="section-intro"><div><h2>Academic report cards</h2><p>Record term results and print student progress reports.</p></div><button class="primary-button" id="newReport" type="button">＋ Create report card</button></div>
+        <div class="panel table-panel"><table><thead><tr><th>Student</th><th>Class</th><th>Term</th><th>Average</th><th>Position</th><th>Conduct</th><th></th></tr></thead><tbody id="reportsTable"></tbody></table></div>
+      </section>
+
+      <section id="expensesView" class="view">
+        <div class="section-intro"><div><h2>School expenses</h2><p>Record and review school operating costs.</p></div><button class="primary-button" id="recordExpense" type="button">＋ Record expense</button></div>
+        <div class="metric-grid compact two-metrics"><article class="metric"><div class="metric-top"><span>Total expenses</span><span class="metric-icon orange">↗</span></div><strong id="expensesTotal">LRD 0</strong></article><article class="metric"><div class="metric-top"><span>This month</span><span class="metric-icon blue">▦</span></div><strong id="expensesMonth">LRD 0</strong></article></div>
+        <div class="panel table-panel"><table><thead><tr><th>Reference</th><th>Description</th><th>Category</th><th>Date</th><th>Amount</th><th></th></tr></thead><tbody id="expensesTable"></tbody></table></div>
+      </section>
+
+      <section id="financialView" class="view">
+        <div class="section-intro"><div><h2>Financial report</h2><p>Review recorded income, expenses, and balances.</p></div><button class="secondary-button" id="exportFinancial" type="button">↓ Export report</button></div>
+        <div class="report-filter"><label for="financialPeriod">Reporting period</label><select id="financialPeriod"><option value="all">All recorded transactions</option><option value="month">This month</option><option value="year">This academic year</option></select><span id="financialPeriodLabel"></span></div>
+        <div class="metric-grid"><article class="metric"><div class="metric-top"><span>Fee income</span><span class="metric-icon green">↙</span></div><strong id="financialIncome">LRD 0</strong><small>Payments recorded in period</small></article><article class="metric"><div class="metric-top"><span>Operating expenses</span><span class="metric-icon orange">↗</span></div><strong id="financialExpenses">LRD 0</strong><small>Expenses recorded in period</small></article><article class="metric"><div class="metric-top"><span>Net cash position</span><span class="metric-icon purple">＝</span></div><strong id="financialNet">LRD 0</strong><small>Income less expenses</small></article><article class="metric"><div class="metric-top"><span>Unpaid student fees</span><span class="metric-icon blue">◷</span></div><strong id="financialOutstanding">LRD 0</strong><small>Current outstanding balance</small></article></div>
+        <div class="dashboard-grid financial-grid">
+          <section class="panel"><div class="panel-header"><div><p class="eyebrow">CASH FLOW</p><h2>Income &amp; expenses</h2></div></div><div id="cashFlow" class="cashflow"></div></section>
+          <section class="panel"><div class="panel-header"><div><p class="eyebrow">EXPENSES</p><h2>By category</h2></div></div><div id="expenseBreakdown" class="grade-breakdown"></div></section>
+        </div>
+        <div class="panel table-panel transaction-panel"><div class="panel-header"><div><p class="eyebrow">ACTIVITY</p><h2>Period transactions</h2></div></div><table><thead><tr><th>Date</th><th>Reference</th><th>Description</th><th>Type</th><th>Amount</th></tr></thead><tbody id="financialTable"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="studentDialog"><form id="studentForm">
+    <input type="hidden" name="studentId">
+    <div class="dialog-header"><div><p class="eyebrow">ENROLLMENT</p><h2 id="studentDialogTitle">Register a student</h2><p class="dialog-subtitle" id="studentDialogSubtitle">Add student and guardian information to the school register.</p></div><button class="close-button" type="button" data-close="studentDialog" aria-label="Close">×</button></div>
+    <div class="form-section-title">STUDENT DETAILS</div><div class="form-grid">
+      <label>First name<input name="firstName" autocomplete="given-name" required></label><label>Last name<input name="lastName" autocomplete="family-name" required></label>
+      <label class="full-field">Admission number<input name="admissionNo" required placeholder="e.g. BDF-26005"></label>
+      <label>Date of birth<input name="dob" type="date" required></label><label>Gender<select name="gender" required><option value="">Select gender</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></label>
+      <label>Class<select name="grade" class="class-options" required></select></label><label>Academic year<input value="2026 – 2027" readonly></label>
+      <label>Annual tuition (LRD)<input name="fees" type="number" min="0" step="1" value="50000" required></label><label>Enrollment date<input name="enrollmentDate" type="date" required></label>
+    </div><div class="form-section-title">PARENT / GUARDIAN</div><div class="form-grid">
+      <label>Guardian full name<input name="guardian" required></label><label>Relationship<select name="relationship"><option>Parent</option><option>Guardian</option><option>Other</option></select></label>
+      <label>Phone number<input name="phone" type="tel" placeholder="+231 77 000 0000" required></label><label>Email address <span class="optional">(optional)</span><input name="guardianEmail" type="email"></label>
+      <label class="full-field">Home address<input name="address" placeholder="Community, city, county"></label>
+    </div><div class="dialog-actions"><button class="secondary-button" type="button" data-close="studentDialog">Cancel</button><button class="primary-button" id="studentSaveButton" type="submit">Save registration</button></div>
+  </form></dialog>
+
+  <dialog id="paymentDialog"><form id="paymentForm">
+    <div class="dialog-header"><div><p class="eyebrow">FINANCIAL RECORD</p><h2>Record fee payment</h2><p class="dialog-subtitle">Issue a receipt for a payment received by the school.</p></div><button class="close-button" type="button" data-close="paymentDialog" aria-label="Close">×</button></div>
+    <div class="form-grid"><label>Student<select name="studentId" id="paymentStudent" required></select></label><label>Amount received (LRD)<input name="amount" type="number" min="1" step="1" required></label><label>Payment date<input name="date" type="date" required></label><label>Payment method<select name="method"><option>Cash</option><option>Mobile money</option><option>Bank transfer</option><option>Cheque</option></select></label><label class="full-field">Payment note <span class="optional">(optional)</span><input name="note" placeholder="e.g. Term 1 tuition"></label></div>
+    <div class="dialog-actions"><button class="secondary-button" type="button" data-close="paymentDialog">Cancel</button><button class="primary-button" type="submit">Save &amp; issue receipt</button></div>
+  </form></dialog>
+
+  <dialog id="expenseDialog"><form id="expenseForm">
+    <div class="dialog-header"><div><p class="eyebrow">FINANCIAL RECORD</p><h2>Record school expense</h2></div><button class="close-button" type="button" data-close="expenseDialog" aria-label="Close">×</button></div>
+    <div class="form-grid"><label>Description<input name="description" required></label><label>Category<select name="category"><option>Learning supplies</option><option>Salaries</option><option>Utilities</option><option>Maintenance</option><option>Transport</option><option>Meals</option><option>Other</option></select></label><label>Amount (LRD)<input name="amount" type="number" min="1" step="1" required></label><label>Expense date<input name="date" type="date" required></label><label class="full-field">Notes <span class="optional">(optional)</span><input name="note"></label></div>
+    <div class="dialog-actions"><button class="secondary-button" type="button" data-close="expenseDialog">Cancel</button><button class="primary-button" type="submit">Save expense</button></div>
+  </form></dialog>
+
+  <dialog id="reportDialog"><form id="reportForm">
+    <div class="dialog-header"><div><p class="eyebrow">ACADEMIC RECORD</p><h2>Create report card</h2><p class="dialog-subtitle">Enter term scores; the overall average is calculated automatically.</p></div><button class="close-button" type="button" data-close="reportDialog" aria-label="Close">×</button></div>
+    <div class="form-grid"><label class="full-field">Student<select name="studentId" id="reportStudent" required></select></label><label>Term<select name="term"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select></label><label>Class position<input name="position" type="number" min="1" step="1" required></label>
+      <label>Mathematics (0–100)<input name="math" type="number" min="0" max="100" step="0.1" required></label><label>Language arts (0–100)<input name="language" type="number" min="0" max="100" step="0.1" required></label>
+      <label>Science (0–100)<input name="science" type="number" min="0" max="100" step="0.1" required></label><label>Social studies (0–100)<input name="social" type="number" min="0" max="100" step="0.1" required></label>
+      <label>Conduct<select name="conduct"><option>Excellent</option><option>Very good</option><option>Good</option><option>Satisfactory</option><option>Needs improvement</option></select></label><label>Attendance (%)<input name="attendance" type="number" min="0" max="100" step="1" value="100" required></label><label class="full-field">Teacher remarks<textarea name="remarks" rows="2" required></textarea></label>
+    </div><div class="dialog-actions"><button class="secondary-button" type="button" data-close="reportDialog">Cancel</button><button class="primary-button" type="submit">Save report card</button></div>
+  </form></dialog>
+
+  <dialog id="receiptDialog"><article id="receiptPrint" class="printable"><div class="dialog-header"><div><p class="eyebrow">OFFICIAL PAYMENT RECORD</p><h2>Fee receipt</h2></div><button class="close-button no-print" type="button" data-close="receiptDialog" aria-label="Close">×</button></div><div id="receiptContent"></div><div class="dialog-actions no-print"><button class="secondary-button" type="button" data-close="receiptDialog">Close</button><button class="primary-button" id="printReceiptButton" type="button">Print receipt</button></div></article></dialog>
+
+  <dialog id="settingsDialog">
+    <form id="settingsForm">
+      <div class="dialog-header"><div><p class="eyebrow">USER CONTROL</p><h2>Account settings</h2><p class="dialog-subtitle">Manage your local demo profile and appearance.</p></div><button class="close-button" type="button" data-close="settingsDialog" aria-label="Close">×</button></div>
+      <div class="settings-profile"><span class="settings-avatar avatar">A</span><div><strong id="settingsProfileName">Administrator</strong><small id="settingsProfileEmail">office@betterdays.edu.lr</small></div></div>
+      <div class="form-section-title">PROFILE</div>
+      <div class="form-grid">
+        <label>Name<input id="settingsName" name="name" autocomplete="name" required></label>
+        <label>Email address<input id="settingsEmail" name="email" type="email" autocomplete="email" required></label>
+        <label class="full-field">Theme<select id="settingsTheme" name="theme"><option value="sky">Sky blue</option><option value="light">Light</option><option value="deep">Deep blue</option></select></label>
+      </div>
+      <div class="form-section-title">PASSWORD</div>
+      <div class="form-grid">
+        <label>New password<input name="password" type="password" autocomplete="new-password" minlength="6" placeholder="Leave blank to keep current"></label>
+        <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Repeat new password"></label>
+      </div>
+      <p class="settings-security">Demo-only settings are stored in this browser. Passwords are not securely protected and should not be reused.</p>
+      <div class="dialog-actions settings-actions"><button class="secondary-button" type="button" data-close="settingsDialog">Cancel</button><button class="primary-button" type="submit">Save settings</button></div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
